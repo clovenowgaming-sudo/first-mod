@@ -1,0 +1,11 @@
+{
+    "geode": "6.1.0",
+    "gd": {
+        "android": "2.2091",
+    },
+    "version": "1.0.0",
+    "id": "test.mod-geode",
+    "name": "Test mod",
+    "developer": "Vinz",
+    "description": "test mod"
+}
