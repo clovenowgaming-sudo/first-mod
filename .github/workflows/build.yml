@@ -8,16 +8,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: geode-sdk/geode@main
+      - uses: geode-sdk/build-geode-mod@main
+        id: build
         with:
           target: Android64
-
-      - name: Build
-        run: |
-          cmake -B build -DCMAKE_TOOLCHAIN_FILE=$ANDROID_NDK_LATEST_HOME/build/cmake/android.toolchain.cmake -DANDROID_ABI=arm64-v8a
-          cmake --build build
 
       - uses: actions/upload-artifact@v4
         with:
           name: Test mod
-          path: build/*.geode
+          path: ${{ steps.build.outputs.build-output }}
